@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>chat</title>
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script src="scripts.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login_screen" class="join_screen">
+        <h1>чат</h1>
+        <p class="join_subtitle">введи ник чтобы войти</p>
+        <input type="text" id="login_username" placeholder="ваш ник" class="input" maxlength="20">
+        <input type="password" id="login_password" placeholder="ваш пароль" class="input" maxlength="20">
+        <p id="login_error" class="error-text hidden"></p>
+        <button id="login_btn" class="reg-btn" >войти в чат</button>
+        <button id="go_to_register_btn" class="link-btn">нет аккаунта ? зарегестрироватся</button>
+    </div>
+
+    <div id="register_screen" class="join-screen hidden">
+        <h1 class="reg-text">регистрация</h1>
+        <p class="join-subtitle reg-text">создайте аккаунт</p>
+        <input type="text" id="reg_username" placeholder="ваш ник (минумун 3 символа)" maxlength="20" class="reg-input">
+        <input type="password" id="reg_password" placeholder="ваш пароль (минумун 6 символов)" maxlength="20" class="reg-input">
+        <p id="reg_error" class="error-text hidden reg-text"></p>
+        <button id="reg_subnit_btn" class="reg-btn">зарегестрироватся</button>
+        <button id="go_to_login_btn" class="link-btn">уже есть аккаунт ? войти</button>
+    </div>
+
+    <div id="chat_screen" class="chat_screen hidden">
+        <header class="chat_header">
+            <h1>чат</h1>
+            <span id="current_user" class="current_user"></span>
+            <button id="log_out_btn" class="log_out_btn">выйти из аккаунт</button>
+        </header>
+        <div id="chat_body" class="chat_body">
+        <aside id="sidebar" class="sidebar">
+            <h3>онлайн: <span id="online_count">0</span></h3>
+            <ul id="online_list"></ul>
+        </aside>
+        <div class="chat_main">
+            <ul id="messages"></ul>
+            <div class="input_row">
+                <input type="text" id="messages_input" placeholder="напиши что нибудь">
+                <button id="send_btn">отправить</button>
+            </div>
+        </div>
+    </div>
+    </div>
+    
+    
+</body>
+</html>
