@@ -28,6 +28,7 @@ const login_password = document.getElementById("login_password")
 const login_error = document.getElementById("login_error")
 const log_out_btn = document.getElementById("log_out_btn")
 
+const AVAILABLE_REACTIONS = ["🤣", "👎", "👍", "💩", "🙁"]
 
 
 function log_out() {
@@ -108,32 +109,88 @@ function connect_socket(token) {
     })
 
     socket.on("chat message", (message_data) => {
-    const item = document.createElement("li")
-    item.textContent = message_data.user + ": " + message_data.text
-    if (message_data.sender_id === socket.id) {
-        item.classList.add("my-message")
-    } else {
-        item.classList.add("other-message")
-    }
-    messages.appendChild(item)
+        render_message(message_data)
+        messages.scrolltop = messages.scrollHeight
     })
 
     socket.on ("chat history", (history) => {
         messages.innerHTML = ""
         history.forEach(message_data => {
-            const item = document.createElement("li")
-            item.textContent = message_data.user +": " + message_data.text
-            if (message_data.user === my_name) {
-                item.classList.add("my-message")
-            } else {
-                item.classList.add("other-message")
-            }
-            messages.appendChild(item)
+            render_message(message_data)
         })
        messages.scrollTop = messages.scrollHeight
     
     })
 
+    socket.on ("reaction update", ({message_id, reactions}) => {
+        const message_element = messages.querySelector(`li[data-message-id="${message_id}"]`)
+        if (!message_element) return
+        const reaction_box = message_element.querySelector(".reaction-box")
+        render_reactions(reaction_box, message_id, reactions)
+    })
+
+}
+
+function render_reactions(container, message_id, reactions) {
+    container.innerHTML = ""
+    for (const emoji in reactions) {
+        const users = reactions[emoji]
+        if (users.length === 0) continue
+        const chip = document.createElement("button")
+        chip.textContent = `${emoji} ${users.length}`
+        if (users.includes(my_name)) chip.classList.add("my-reaction")
+        chip.title = users.join(", ")
+        chip.addEventListener("click", () => {
+            socket.emit("toggle reaction", {message_id, emoji})
+        })
+        container.appendChild(chip)
+    }
+}
+
+function render_message(message_data) {
+    const item = document.createElement("li")
+    item.dataset.messageId = message_data.id
+
+    const is_mine = message_data.sender_id === socket.id || message_data.user === my_name
+    item.classList.add (is_mine ? "my-messages" : "other-message")
+
+    const text = document.createElement("div")
+    text.textContent = message_data.user + ": " + message_data.text
+    item.appendChild(text)
+
+    const add_reaction_btn = document.createElement("button")
+    add_reaction_btn.textContent = "👍+"
+    add_reaction_btn.classList.add("add-reaction-btn")
+    add_reaction_btn.addEventListener("click", () => toggle_picker(item, message_data.id))
+    item.appendChild(add_reaction_btn)
+
+    const reaction_box = document.createElement("div")
+    reaction_box.classList.add("reaction-box")
+    item.appendChild(reaction_box)
+
+    render_reactions(reaction_box, message_data.id, message_data.reactions || {})
+    messages.appendChild(item)
+    
+}
+
+function toggle_picker(message_element, message_id) {
+    const existing = message_element.querySelector(".emoji-picker")
+    if (existing) {
+        existing.remove()
+        return
+    }
+    const picker = document.createElement("div")
+    picker.classList.add("emoji-picker")
+    AVAILABLE_REACTIONS.forEach(emoji => {
+        const btn = document.createElement("button")
+        btn.textContent = emoji
+        btn.addEventListener("click", () => {
+            socket.emit("toggle reaction", {message_id, emoji})
+            picker.remove()
+        })
+        picker.appendChild(btn)
+    })
+    message_element.appendChild(picker)
 }
 
 function send_message() {

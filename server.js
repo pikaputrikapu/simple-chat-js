@@ -160,27 +160,53 @@ io.on("connection", async (socket) => {
     socket.on("chat message", async (message_data) => {
     
         const full_message_data = {
+            id: randomUUID(),
             user: user_name,
             text: message_data.text,
             sender_id: socket.id,
             time: new Date().toLocaleTimeString("ru-RU", {
                 hour: "2-digit",
                 minute: "2-digit"
-            })
+            }),
+            reactions: {},
         }
 
 
         io.emit("chat message", full_message_data)
         const history = await read_messages()
         history.push({
+            id: full_message_data.id,
             user: full_message_data.user,
             text: full_message_data.text,
-            time: full_message_data.time
+            time: full_message_data.time,
+            reactions: full_message_data.reactions,
         })
         if (history.length > max_messages) {
             history.splice(0, history.length - max_messages)
         }
         await write_messages(history)
+    })
+
+    socket.on("toggle reaction", async ({message_id, emoji}) => {
+        const history = await read_messages() 
+        const message = history.find(m => m.id === message_id)
+        if (!message) return
+        if (!message.reactions) message.reactions = {}
+        if (!message.reactions[emoji]) message.reactions[emoji] = []
+
+        const users = message.reactions[emoji]
+        const index = users.indexOf(user_name)
+        if (index === -1) {
+            users.push(user_name)
+        }
+        else {
+            users.splice(index, 1)
+            if (users.length === 0) {
+                delete message.reactions[emoji]
+            }
+        }
+        await write_messages(history)
+        io.emit("reaction update", {message_id, reactions: message.reactions})
     })
 
     socket.on("disconnect", () => {

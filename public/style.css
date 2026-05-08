@@ -253,3 +253,149 @@ box-sizing: border-box;
     display: none !important;
 }
 
+/* ===== КНОПКИ ===== */
+
+button {
+  font-family: inherit;
+}
+
+#send_btn,
+#join_btn,
+.reg-btn,
+.link-btn,
+.log_out_btn {
+  position: relative;
+  overflow: hidden;
+  transition: 0.25s ease;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+#send_btn:hover,
+#join_btn:hover,
+.reg-btn:hover,
+.link-btn:hover,
+.log_out_btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+#send_btn:active,
+#join_btn:active,
+.reg-btn:active,
+.link-btn:active,
+.log_out_btn:active {
+  transform: scale(0.96);
+}
+
+/* ===== КНОПКА ВЫХОДА ===== */
+
+.log_out_btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #ef4444;
+  color: white;
+  cursor: pointer;
+}
+
+.log_out_btn:hover {
+  background: #dc2626;
+}
+
+/* ===== КНОПКА ДОБАВЛЕНИЯ РЕАКЦИИ ===== */
+
+.add-reaction-btn {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 999px;
+  background: #1e293b;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 14px;
+}
+
+.add-reaction-btn:hover {
+  background: #334155;
+  transform: scale(1.05);
+}
+
+/* ===== КОНТЕЙНЕР РЕАКЦИЙ ===== */
+
+.reaction-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* ===== КНОПКИ РЕАКЦИЙ ===== */
+
+.reaction-box button {
+  border: none;
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: #334155;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 14px;
+}
+
+.reaction-box button:hover {
+  background: #475569;
+  transform: scale(1.08);
+}
+
+/* ===== МОЯ РЕАКЦИЯ ===== */
+
+.my-reaction {
+  background: #2563eb !important;
+  box-shadow: 0 0 10px rgba(37,99,235,0.6);
+}
+
+/* ===== EMOJI PICKER ===== */
+
+.emoji-picker {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  width: fit-content;
+  animation: fadeIn 0.15s ease;
+}
+
+.emoji-picker button {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 12px;
+  background: #1e293b;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.emoji-picker button:hover {
+  background: #334155;
+  transform: scale(1.15);
+}
+
+/* ===== АНИМАЦИЯ ===== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
